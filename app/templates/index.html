@@ -1,0 +1,84 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ToDo App</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}" />
+    <link
+      href="https://cdn.boxicons.com/fonts/basic/boxicons.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-gray-500 flex flex-col gap-5 p-11 items-center">
+    <div class="flex p-5 bg-white text-blue-500 rounded-2xl items-center gap-5">
+      <div class="text-2xl font-bold">TODO</div>
+      <a href="{% url 'add' %}"><i class="bxr bx-plus-circle text-2xl"></i> </a>
+    </div>
+
+    {% for task in tasks %} {% if delete and task.id == task_id %}
+    <div
+      class="flex p-3 bg-black/20 min-h-screen min-w-screen fixed z-1 top-0 backdrop-blur-sm items-center justify-center"
+    >
+      <div class="flex p-5 bg-white rounded-2xl w-sm flex-col gap-5">
+        <p class="text-center font-semibold">
+          Are you sure to delete the task?
+        </p>
+        <div class="flex gap-3 justify-center">
+          <a
+            href="{% url 'delete' task_id %}"
+            class="bg-red-500 text-white px-4 py-1 rounded"
+            >Delete</a
+          >
+          <a
+            href="{% url 'index' %}"
+            class="bg-gray-500 text-white px-4 py-1 rounded"
+            >Cancel</a
+          >
+        </div>
+      </div>
+    </div>
+
+    {% endif %}
+
+    <div class="flex p-7 bg-white w-sm rounded-2xl flex-col gap-3">
+      <div class="flex flex-row items-center justify-between">
+        <div class="flex gap-3 flex-row items-center">
+          <p
+            class="text-green-500 font-bold text-2xl {% if task.completed %} line-through {% endif %}"
+          >
+            {{task.title}}
+          </p>
+          <a href="{% url 'edit' task.id %}"
+            ><i class="bxr bx-pencil text-xl"></i
+          ></a>
+        </div>
+        <a href="{% url 'toggle_complete' task.id %}">
+          <i class="bxr bx-check-circle text-2xl text-blue-600"></i
+        ></a>
+      </div>
+      <p class="text-gray-400 text-xl">{{task.description}}</p>
+
+      <div class="flex flex-row items-center justify-between">
+        {% if task.completed %}
+        <p class="text-xl text-gray-500">
+          <span class="font-bold text-red-500">Completed</span>
+        </p>
+        {% else %}
+        <p class="text-xl text-gray-500">
+          <span class="font-bold">{{task.due_date}}</span>,<span>
+            {{task.due_time}}</span
+          >
+        </p>
+        {% endif %}
+
+        <a href="{% url 'confirm' task.id %}"
+          ><i class="bxr bx-trash text-red-500 text-2xl"></i
+        ></a>
+      </div>
+    </div>
+
+    {% endfor %}
+  </body>
+</html>
